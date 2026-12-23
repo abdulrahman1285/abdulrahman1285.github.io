@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { gsap, reducedMotion } from '../gsap.js';
+import { themeColor } from '../theme.js';
 
 const glyphs = ['{ }', '</>', '=>', '( )', ';', '[ ]', '&&', '0', '1', '$', '#', '∑'];
 
@@ -10,6 +11,8 @@ export default function CodeRain() {
     const c = ref.current;
     const ctx = c.getContext('2d');
     const mouse = { x: -999, y: -999 };
+    let glow, dim, wire; // ألوان الثيم: قريب من الماوس، عادي، الخطوط
+    const paint = () => { glow = themeColor('--rain-glow'); dim = themeColor('--rain'); wire = themeColor('--rain-wire'); };
     let w, h, items = [], lastY = window.scrollY;
     const size = () => {
       const d = Math.min(devicePixelRatio, 2);
@@ -36,20 +39,23 @@ export default function CodeRain() {
         }
         if (d < 190) near.push({ p, d });
         ctx.font = `${p.s}px "JetBrains Mono", monospace`;
-        ctx.fillStyle = d < 190 ? `rgba(212,169,90,${p.a + 0.35})` : `rgba(140,165,190,${p.a})`;
+        ctx.fillStyle = d < 190 ? `rgba(${glow},${p.a + 0.35})` : `rgba(${dim},${p.a})`;
         ctx.fillText(p.g, p.x, p.y);
       }
       for (const { p, d } of near) {
-        ctx.strokeStyle = `rgba(91,124,153,${(1 - d / 190) * 0.55})`;
+        ctx.strokeStyle = `rgba(${wire},${(1 - d / 190) * 0.55})`;
         ctx.beginPath(); ctx.moveTo(mouse.x, mouse.y); ctx.lineTo(p.x, p.y - p.s / 3); ctx.stroke();
       }
     };
     const move = (e) => { mouse.x = e.clientX; mouse.y = e.clientY; };
+    const retheme = () => { paint(); draw(); };
+    paint();
     size();
+    window.addEventListener('themechange', retheme);
     window.addEventListener('resize', size);
     window.addEventListener('pointermove', move);
     if (!reducedMotion) gsap.ticker.add(draw);
-    return () => { gsap.ticker.remove(draw); window.removeEventListener('resize', size); window.removeEventListener('pointermove', move); };
+    return () => { gsap.ticker.remove(draw); window.removeEventListener('themechange', retheme); window.removeEventListener('resize', size); window.removeEventListener('pointermove', move); };
   }, []);
   return <canvas className="code-rain" ref={ref} aria-hidden="true" />;
 }

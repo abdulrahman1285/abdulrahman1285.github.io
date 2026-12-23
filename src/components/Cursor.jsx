@@ -122,7 +122,7 @@ export default function Cursor() {
       <svg className="cursor-tail" ref={tail} aria-hidden="true">
         <defs>
           <linearGradient id="tail-fade" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stopColor="#f0cf94" /><stop offset=".45" stopColor="#d4a95a" stopOpacity=".7" /><stop offset="1" stopColor="#5b7c99" stopOpacity="0" />
+            <stop offset="0" style={{ stopColor: 'var(--tail)' }} /><stop offset=".45" style={{ stopColor: 'var(--gold)' }} stopOpacity=".7" /><stop offset="1" style={{ stopColor: 'var(--steel)' }} stopOpacity="0" />
           </linearGradient>
         </defs>
         <path fill="url(#tail-fade)" />

@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useGSAP, ScrollTrigger } from '../gsap.js';
 import { contact } from '../data.js';
+import ThemeButton from './ThemeButton.jsx';
 
 // القسم اللي الزائر واقف فيه دلوقتي
 export function currentSection(ids) {
@@ -96,9 +97,12 @@ export default function Nav({ t, lang, onSwitch }) {
         </div>
       </div>
 
+      <div className="nav-end">
+      <ThemeButton labels={t.theme} />
       <button type="button" className={`lang ${lang}`} dir="ltr" onClick={() => { setMenu(false); onSwitch(); }} aria-label={lang === 'ar' ? 'Switch to English' : 'التبديل للعربية'}>
         <i className="knob" aria-hidden="true" /><span>ع</span><span>EN</span>
       </button>
+      </div>
 
       <div className="menu" inert={!menu}>
         <nav>
@@ -108,6 +112,7 @@ export default function Nav({ t, lang, onSwitch }) {
             </a>
           ))}
         </nav>
+        <ThemeButton labels={t.theme} className="theme menu-theme" />
         <a className="menu-mail" href={`mailto:${contact.email}`} dir="ltr">{contact.email}</a>
       </div>
     </header>

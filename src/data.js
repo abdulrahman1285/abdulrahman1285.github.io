@@ -20,7 +20,7 @@ export const accSkills = [
 export const text = {
   ar: {
     nav: { about: 'عنّي', skills: 'المهارات', services: 'الخدمات', projects: 'المشاريع', journey: 'الرحلة', contact: 'تواصل' },
-    menu: 'القائمة', toTop: 'ارجع لأول الصفحة', wa: 'كلمني على واتساب',
+    menu: 'القائمة', theme: { dark: 'الوضع الفاتح', light: 'الوضع الغامق' }, toTop: 'ارجع لأول الصفحة', wa: 'كلمني على واتساب',
     build: {
       kicker: 'بشتغل إزاي', title: 'من تصميم Figma لموقع شغال',
       platforms: [['salla', 'متجر سلة / زد'], ['wp', 'ووردبريس']],
@@ -92,7 +92,7 @@ export const text = {
   },
   en: {
     nav: { about: 'About', skills: 'Skills', services: 'Services', projects: 'Projects', journey: 'Journey', contact: 'Contact' },
-    menu: 'Menu', toTop: 'Back to top', wa: 'Chat on WhatsApp',
+    menu: 'Menu', theme: { dark: 'Light mode', light: 'Dark mode' }, toTop: 'Back to top', wa: 'Chat on WhatsApp',
     build: {
       kicker: 'How I work', title: 'From a Figma design to a live site',
       platforms: [['salla', 'Salla / Zid store'], ['wp', 'WordPress']],
