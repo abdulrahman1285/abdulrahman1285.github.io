@@ -3,7 +3,7 @@ import { gsap, useGSAP, ScrollTrigger, reducedMotion } from '../gsap.js';
 import { glide, glideToSection, jumpTo } from '../scroll.js';
 import { currentSection } from './Nav.jsx';
 
-const wide = '(hover: hover) and (pointer: fine) and (min-width: 901px)';
+const wide = '(hover: hover) and (pointer: fine) and (min-width: 600px)';
 
 // شريط سكرول بديل للكمبيوتر: مؤشر بيتسحب ونقطة لكل قسم. الموبايل بيفضل على شريطه الأصلي
 export default function ScrollRail({ t }) {

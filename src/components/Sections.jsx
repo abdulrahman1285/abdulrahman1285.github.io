@@ -1,11 +1,12 @@
 import { useRef, useState } from 'react';
 import { gsap, useGSAP, ScrollTrigger, reducedMotion } from '../gsap.js';
-import { accSkills, contact, devSkills, tools } from '../data.js';
+import { accSkills, contact, devSkills } from '../data.js';
 import Heading from './Heading.jsx';
 import Magnetic from './Magnetic.jsx';
 import OrderForm from './OrderForm.jsx';
 import Icon from './Icon.jsx';
 import GiantName from './GiantName.jsx';
+import Tools from './Tools.jsx';
 import { useReveal } from './useReveal.js';
 
 const words = ['HTML5', 'CSS3', 'JavaScript', 'React', 'Vue.js', 'GSAP', 'PHP', 'MySQL', 'Python', 'Tailwind', 'Salla', 'Zid', 'WordPress', 'ERP', 'QuickBooks'];
@@ -128,10 +129,7 @@ export function Skills({ t }) {
           <SkillList title={t.skills.dev} items={devSkills} />
           <SkillList title={t.skills.acc} items={accSkills} />
         </div>
-        <div className="tools">
-          <span>{t.skills.tools}</span>
-          {tools.map((x) => <b className="tool" key={x} dir="ltr">{x}</b>)}
-        </div>
+        <Tools label={t.skills.tools} />
       </div>
     </section>
   );
