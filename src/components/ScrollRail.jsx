@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { gsap, useGSAP, ScrollTrigger, reducedMotion } from '../gsap.js';
+import { glide, glideToSection, jumpTo } from '../scroll.js';
 import { currentSection } from './Nav.jsx';
 
 const wide = '(hover: hover) and (pointer: fine) and (min-width: 901px)';
@@ -63,20 +64,11 @@ export default function ScrollRail({ t }) {
     });
   }, { scope: root });
 
-  const glide = (y) => {
-    if (reducedMotion) { window.scrollTo(0, y); return; }
-    gsap.to(window, { scrollTo: { y, autoKill: true }, duration: 1, ease: 'power3.inOut', overwrite: true });
-  };
-  const goTo = (id) => {
-    const el = document.getElementById(id);
-    if (el) glide(Math.min(ScrollTrigger.maxScroll(window), el.getBoundingClientRect().top + scrollY));
-  };
-
   const down = (e) => {
     if (e.button !== 0) return;
     e.preventDefault();
     e.stopPropagation();
-    gsap.killTweensOf(window);
+    jumpTo(scrollY);
     e.currentTarget.setPointerCapture(e.pointerId);
     drag.current = { y: e.clientY, scroll: scrollY };
     root.current.classList.add('dragging');
@@ -84,7 +76,7 @@ export default function ScrollRail({ t }) {
   const pull = (e) => {
     if (!drag.current) return;
     const { max, room } = measure();
-    window.scrollTo(0, drag.current.scroll + ((e.clientY - drag.current.y) / room) * max);
+    jumpTo(drag.current.scroll + ((e.clientY - drag.current.y) / room) * max);
   };
   const drop = () => { drag.current = null; root.current.classList.remove('dragging'); };
 
@@ -100,7 +92,7 @@ export default function ScrollRail({ t }) {
     <div className="rail" ref={root} onPointerDown={jump} aria-hidden="true">
       <i className="rail-line" />
       {ticks.map(({ id, y }, i) => (
-        <button type="button" tabIndex={-1} key={id} className={id === active ? 'rail-tick on' : 'rail-tick'} style={{ top: y, '--i': i }} onClick={() => goTo(id)}>
+        <button type="button" tabIndex={-1} key={id} className={id === active ? 'rail-tick on' : 'rail-tick'} style={{ top: y, '--i': i }} onClick={() => glideToSection(id)}>
           <span>{t.nav[id]}</span>
         </button>
       ))}

@@ -39,7 +39,10 @@ export default function Nav({ t, lang, onSwitch }) {
       const el = box.querySelector(`[data-id="${hover ?? active}"]`);
       box.style.setProperty('--on', el ? 1 : 0);
       if (!el) return;
-      box.style.setProperty('--x', `${el.offsetLeft}px`);
+      // المسافة من بداية الصف، لأن عرضه بيبقى صفر والكبسولة مقفولة
+      const rtl = getComputedStyle(box).direction === 'rtl';
+      const x = rtl ? el.offsetLeft + el.offsetWidth - box.offsetWidth : el.offsetLeft;
+      box.style.setProperty('--x', `${x}px`);
       box.style.setProperty('--w', `${el.offsetWidth}px`);
     };
     place();

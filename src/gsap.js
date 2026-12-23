@@ -1,9 +1,8 @@
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
 
-gsap.registerPlugin(useGSAP, ScrollTrigger, ScrollToPlugin);
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 // كل أنيميشن بتتعاد مع كل رجوع للقسم: دخول، خروج من فوق، رجوع من تحت، خروج من تحت
 // لو عايزها تشتغل مرة واحدة بس: 'play none none none'

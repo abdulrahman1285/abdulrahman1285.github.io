@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { gsap, useGSAP, ScrollTrigger, reducedMotion } from '../gsap.js';
+import { glide } from '../scroll.js';
 import Heading from './Heading.jsx';
 import Icon from './Icon.jsx';
 import { useReveal } from './useReveal.js';
@@ -113,7 +114,7 @@ export default function BuildShow({ t }) {
   const go = (i) => {
     const st = trigger.current;
     if (!st) { setStep(i); return; }
-    window.scrollTo({ top: st.start + ((i + 0.5) / STEPS) * (st.end - st.start), behavior: 'smooth' });
+    glide(st.start + ((i + 0.5) / STEPS) * (st.end - st.start), { duration: 0.8 });
   };
 
   return (

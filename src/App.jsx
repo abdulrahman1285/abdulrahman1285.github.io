@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ScrollTrigger, reducedMotion } from './gsap.js';
+import { jumpTo } from './scroll.js';
 import { text } from './data.js';
 import Preloader from './components/Preloader.jsx';
 import CodeRain from './components/CodeRain.jsx';
@@ -39,7 +40,7 @@ export default function App() {
   // بنبدّل اللغة ونرجّع الزائر لنفس القسم اللي كان فيه
   const swap = (to) => {
     const section = currentSection(Object.keys(t.nav));
-    window.scrollTo(0, 0);
+    jumpTo(0);
     setLang(to);
     if (section !== 'home') setTimeout(() => { ScrollTrigger.refresh(); document.getElementById(section)?.scrollIntoView(); }, 150);
   };

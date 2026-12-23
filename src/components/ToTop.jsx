@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import { gsap, useGSAP, ScrollTrigger, reducedMotion } from '../gsap.js';
+import { glide, jumpTo } from '../scroll.js';
 
 const bits = ['{ }', '</>', ';', '=>', '0', '1'];
 
@@ -45,7 +46,7 @@ export default function ToTop({ t }) {
 
   const launch = contextSafe(() => {
     if (flying.current) return;
-    if (reducedMotion) { window.scrollTo(0, 0); return; }
+    if (reducedMotion) { jumpTo(0); return; }
     flying.current = true;
     const el = ref.current;
     const arrow = el.querySelector('.top-arrow');
@@ -60,7 +61,7 @@ export default function ToTop({ t }) {
       .to(el, { scaleY: 0.78, scaleX: 1.14, duration: 0.14, ease: 'power2.out', transformOrigin: '50% 100%' })
       .to(el, { scaleY: 1, scaleX: 1, duration: 0.6, ease: 'elastic.out(1.1, 0.4)' });
     exhaust();
-    gsap.to(window, { scrollTo: { y: 0, autoKill: true, onAutoKill: land }, duration: 1.3, delay: 0.14, ease: 'power3.inOut', onComplete: land, onInterrupt: land });
+    gsap.delayedCall(0.14, () => glide(0, { duration: 1.3, onEnd: land }));
   });
 
   return (
