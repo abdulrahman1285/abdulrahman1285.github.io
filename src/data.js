@@ -7,7 +7,6 @@ export const contact = {
   phone: '+201208217018',
   whatsapp: 'https://wa.me/201208217018',
   github: 'https://github.com/abdulrahman1285',
-  cv: './Abdulrahman-Barakat-CV.pdf',
 };
 
 export const devSkills = [
@@ -52,7 +51,7 @@ export const text = {
       hello: 'أهلاً، أنا', first: 'عبدالرحمن', last: 'بركات',
       roles: ['مطوّر Front-end', 'مطوّر ووردبريس', 'مطوّر متاجر سلة وزد', 'محاسب بيكتب كود'],
       intro: 'عملت أكتر من 200 متجر على سلة وزد و70 موقع ووردبريس، وبفهم لغة الأرقام كمان. يعني مشروعك يطلع شكله حلو وحساباته مظبوطة.',
-      work: 'شوف شغلي', start: 'ابدأ مشروعك', cv: 'حمّل الـ CV', available: 'متاح لمشاريع جديدة', scroll: 'انزل لتحت',
+      work: 'شوف شغلي', start: 'ابدأ مشروعك', available: 'متاح لمشاريع جديدة', scroll: 'انزل لتحت',
     },
     about: {
       kicker: 'عنّي', title: 'كود نضيف وعقلية محاسب',
@@ -124,7 +123,7 @@ export const text = {
       hello: "Hi, I'm", first: 'Abdulrahman', last: 'Barakat',
       roles: ['Front-end Developer', 'WordPress Developer', 'Salla & Zid store developer', 'An accountant who codes'],
       intro: "I've built 200+ Salla and Zid stores and 70 WordPress sites, and I speak numbers too. Your project looks great and its books add up.",
-      work: 'See my work', start: 'Start a project', cv: 'Download CV', available: 'Open for new projects', scroll: 'Scroll down',
+      work: 'See my work', start: 'Start a project', available: 'Open for new projects', scroll: 'Scroll down',
     },
     about: {
       kicker: 'About', title: "Clean code, accountant's mind",
