@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { gsap, useGSAP, ScrollTrigger, reducedMotion, finePointer } from '../gsap.js';
-import { contact } from '../data.js';
+import { contact, showProjects } from '../data.js';
 import Magnetic from './Magnetic.jsx';
 
 const badges = ['React', 'سلة', 'PHP', 'WP', 'JS', 'زد'];
@@ -71,7 +71,7 @@ export default function Hero({ t, ready }) {
           <p className="role-line" aria-label={h.roles.join(', ')}><i dir="ltr">&gt;</i> <span className="role" aria-hidden="true" /><b className="caret" /></p>
           <p className="intro">{h.intro}</p>
           <div className="cta">
-            <Magnetic className="btn primary" href="#projects">{h.work}</Magnetic>
+            <Magnetic className="btn primary" href={showProjects ? '#projects' : '#contact'}>{showProjects ? h.work : h.start}</Magnetic>
             <Magnetic className="btn" href={contact.cv} download>{h.cv} ↓</Magnetic>
           </div>
         </div>

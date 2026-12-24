@@ -5,10 +5,12 @@
 //   embed: false  لو الموقع رافض يفتح جوه البورتفوليو (بيفتح في تاب جديد)
 const colors = { salla: '#8fb8a8', zid: '#c98f6b', wordpress: '#7fa6c9', code: '#d4a95a' };
 
+/* @__NO_SIDE_EFFECTS__ */
 const add = (type, name, url, o = {}) => ({
   id: url, type, name, url, color: colors[type], tags: [], ar: '', en: '', embed: true, ...o,
 });
 
+/* @__NO_SIDE_EFFECTS__ */
 const demo = (n, name, color, tags, ar, en) =>
   add('code', name, `https://abdulrahman1285.github.io/temp${n}/`, { image: `./projects/temp${n}.webp`, color, tags, ar, en });
 

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ScrollTrigger, reducedMotion } from './gsap.js';
 import { jumpTo } from './scroll.js';
-import { text } from './data.js';
+import { showProjects, text } from './data.js';
 import Preloader from './components/Preloader.jsx';
 import CodeRain from './components/CodeRain.jsx';
 import BuildShow from './components/BuildShow.jsx';
@@ -66,14 +66,14 @@ export default function App() {
         <Skills t={t} />
         <Services t={t} />
         <BuildShow t={t} />
-        <Projects t={t} lang={lang} onOpen={setOpen} />
+        {showProjects && <Projects t={t} lang={lang} onOpen={setOpen} />}
         <Journey t={t} />
         <Contact t={t} />
       </main>
       <ScrollRail t={t} />
       <ToTop t={t} />
       <WhatsAppFloat t={t} ready={ready} />
-      {open !== null && <Preview t={t} lang={lang} index={open} setIndex={setOpen} onClose={() => setOpen(null)} />}
+      {showProjects && open !== null && <Preview t={t} lang={lang} index={open} setIndex={setOpen} onClose={() => setOpen(null)} />}
     </>
   );
 }

@@ -1,4 +1,7 @@
 // كل محتوى الموقع هنا: عدّل النصوص أو ضيف مشروع جديد من الملف ده بس
+// قسم المشاريع مخفي مؤقتاً. خليها true عشان يرجع هو ولينكاته (المشاريع نفسها في projects.js)
+export const showProjects = false;
+
 export const contact = {
   email: 'abdobarakat219@gmail.com',
   phone: '+201208217018',
@@ -19,7 +22,7 @@ export const accSkills = [
 
 export const text = {
   ar: {
-    nav: { about: 'عنّي', skills: 'المهارات', services: 'الخدمات', projects: 'المشاريع', journey: 'الرحلة', contact: 'تواصل' },
+    nav: { about: 'عنّي', skills: 'المهارات', services: 'الخدمات', ...(showProjects && { projects: 'المشاريع' }), journey: 'الرحلة', contact: 'تواصل' },
     menu: 'القائمة', theme: { dark: 'الوضع الفاتح', light: 'الوضع الغامق' }, toTop: 'ارجع لأول الصفحة', wa: 'كلمني على واتساب',
     build: {
       kicker: 'بشتغل إزاي', title: 'من تصميم Figma لموقع شغال',
@@ -49,7 +52,7 @@ export const text = {
       hello: 'أهلاً، أنا', first: 'عبدالرحمن', last: 'بركات',
       roles: ['مطوّر Front-end', 'مطوّر ووردبريس', 'مطوّر متاجر سلة وزد', 'محاسب بيكتب كود'],
       intro: 'عملت أكتر من 200 متجر على سلة وزد و70 موقع ووردبريس، وبفهم لغة الأرقام كمان. يعني مشروعك يطلع شكله حلو وحساباته مظبوطة.',
-      work: 'شوف شغلي', cv: 'حمّل الـ CV', available: 'متاح لمشاريع جديدة', scroll: 'انزل لتحت',
+      work: 'شوف شغلي', start: 'ابدأ مشروعك', cv: 'حمّل الـ CV', available: 'متاح لمشاريع جديدة', scroll: 'انزل لتحت',
     },
     about: {
       kicker: 'عنّي', title: 'كود نضيف وعقلية محاسب',
@@ -91,7 +94,7 @@ export const text = {
     footer: 'اتبنى بـ React و GSAP',
   },
   en: {
-    nav: { about: 'About', skills: 'Skills', services: 'Services', projects: 'Projects', journey: 'Journey', contact: 'Contact' },
+    nav: { about: 'About', skills: 'Skills', services: 'Services', ...(showProjects && { projects: 'Projects' }), journey: 'Journey', contact: 'Contact' },
     menu: 'Menu', theme: { dark: 'Light mode', light: 'Dark mode' }, toTop: 'Back to top', wa: 'Chat on WhatsApp',
     build: {
       kicker: 'How I work', title: 'From a Figma design to a live site',
@@ -121,7 +124,7 @@ export const text = {
       hello: "Hi, I'm", first: 'Abdulrahman', last: 'Barakat',
       roles: ['Front-end Developer', 'WordPress Developer', 'Salla & Zid store developer', 'An accountant who codes'],
       intro: "I've built 200+ Salla and Zid stores and 70 WordPress sites, and I speak numbers too. Your project looks great and its books add up.",
-      work: 'See my work', cv: 'Download CV', available: 'Open for new projects', scroll: 'Scroll down',
+      work: 'See my work', start: 'Start a project', cv: 'Download CV', available: 'Open for new projects', scroll: 'Scroll down',
     },
     about: {
       kicker: 'About', title: "Clean code, accountant's mind",
