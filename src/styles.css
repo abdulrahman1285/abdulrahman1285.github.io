@@ -84,17 +84,11 @@ button { cursor: pointer; background: none; border: 0; }
 .menu { display: none; }
 @media (min-width: 901px) {
   .nav:not(.compact) .now { visibility: hidden; }
-  .nav.compact:not(:hover):not(:has(:focus-visible)) .links-box { grid-template-columns: 0fr; opacity: 0; }
-  .nav.compact:not(:hover):not(:has(:focus-visible)) .now { max-width: 240px; opacity: 1; }
+  .nav.compact:not(:has(:focus-visible)) .links-box { grid-template-columns: 0fr; opacity: 0; }
+  .nav.compact:not(:has(:focus-visible)) .now { max-width: 240px; opacity: 1; }
 }
-/* اللوجو بس اللي بيختفي مع النزول، وزرار اللغة والوضع ثابتين */
-.nav.compact:not(:has(:focus-visible)) .logo { opacity: 0; translate: 0 -80px; pointer-events: none; }
-
-@media (hover: hover) and (min-width: 901px) {
-  /* الشريط كله بيمسك الماوس وهو مفتوح، عشان ما يتقفلش في المسافة بين الكبسولة والزراير */
-  .nav.compact:hover { pointer-events: auto; }
-  .nav.compact:hover .logo { opacity: 1; translate: 0 0; pointer-events: auto; }
-}
+/* اللوجو وزرار اللغة والوضع بيختفوا مع النزول ويرجعوا لما الماوس ييجي على الكبسولة */
+.nav.compact:not(:has(:focus-visible)) :is(.logo, .lang, .theme) { opacity: 0; translate: 0 -80px; pointer-events: none; }
 
 /* ستارة تبديل اللغة */
 .curtain { position: fixed; inset: 0; z-index: 80; display: grid; grid-template-columns: repeat(5, 1fr); overflow: hidden; }

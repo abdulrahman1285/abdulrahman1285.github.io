@@ -19,6 +19,7 @@ export default function Nav({ t, lang, onSwitch }) {
   const links = useRef(null);
   const [menu, setMenu] = useState(false);
   const [compact, setCompact] = useState(false);
+  const [peek, setPeek] = useState(false);
   const [active, setActive] = useState('home');
   const [hover, setHover] = useState(null);
   const items = Object.entries(t.nav);
@@ -50,6 +51,15 @@ export default function Nav({ t, lang, onSwitch }) {
     document.fonts?.ready.then(() => links.current && place());
   }, [active, hover, lang]);
 
+  // الهدر بيفتح لما الماوس ييجي على الكبسولة، ويفضل مفتوح لحد ما الماوس ينزل تحته.
+  // مش معتمد على :hover لأن حركة تغيير الوضع وستارة اللغة بيضيّعوه
+  useEffect(() => {
+    if (!peek) return;
+    const move = (e) => { if (e.clientY > root.current.getBoundingClientRect().bottom + 12) setPeek(false); };
+    window.addEventListener('pointermove', move);
+    return () => window.removeEventListener('pointermove', move);
+  }, [peek]);
+
   useEffect(() => {
     if (!menu) return;
     const main = document.querySelector('main');
@@ -75,10 +85,10 @@ export default function Nav({ t, lang, onSwitch }) {
   };
 
   return (
-    <header className={`nav${compact && !menu ? ' compact' : ''}${menu ? ' menu-open' : ''}`} ref={root}>
+    <header className={`nav${compact && !menu && !peek ? ' compact' : ''}${menu ? ' menu-open' : ''}`} ref={root}>
       <a href="#home" className="logo" dir="ltr" onClick={() => setMenu(false)}>&lt;Barakat<span>/&gt;</span></a>
 
-      <div className="island">
+      <div className="island" onPointerEnter={(e) => { if (e.pointerType !== 'touch') setPeek(true); }}>
         <button type="button" className="now" onClick={press} aria-label={t.menu} aria-expanded={menu}>
           <svg className="ring" viewBox="0 0 28 28" aria-hidden="true">
             <circle cx="14" cy="14" r="12" /><circle className="fill" cx="14" cy="14" r="12" pathLength="1" />
