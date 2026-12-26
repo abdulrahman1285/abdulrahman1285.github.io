@@ -7,6 +7,8 @@ import OrderForm from './OrderForm.jsx';
 import Icon from './Icon.jsx';
 import GiantName from './GiantName.jsx';
 import Tools from './Tools.jsx';
+import CodeWindow from './CodeWindow.jsx';
+import { tilt } from './tilt.js';
 import { useReveal } from './useReveal.js';
 
 const words = ['HTML5', 'CSS3', 'JavaScript', 'React', 'Vue.js', 'GSAP', 'PHP', 'MySQL', 'Python', 'Tailwind', 'Salla', 'Zid', 'WordPress', 'ERP', 'QuickBooks'];
@@ -48,7 +50,6 @@ export function About({ t }) {
     // الكلام بينوّر كلمة كلمة مع السكرول
     gsap.fromTo('.story span', { opacity: 0.12 }, { opacity: 1, stagger: 0.1, ease: 'none',
       scrollTrigger: { trigger: '.story', start: 'top 82%', end: 'bottom 50%', scrub: true } });
-    gsap.from('.editor code > div', { opacity: 0, x: -24, stagger: 0.12, scrollTrigger: { trigger: '.editor', start: 'top 80%' } });
     gsap.utils.toArray('.num').forEach((el) => {
       gsap.from(el, { textContent: 0, duration: 1.6, ease: 'power2.out', snap: { textContent: 1 }, scrollTrigger: { trigger: el, start: 'top 90%' } });
     });
@@ -60,21 +61,7 @@ export function About({ t }) {
         <Heading kicker={a.kicker} title={a.title} ghost="ABOUT" />
         <div className="about-grid">
           <p className="story">{a.body.split(' ').map((w, i) => <span key={i}>{w} </span>)}</p>
-          <div data-reveal>
-            <div className="editor" dir="ltr">
-              <div className="bar"><i /><i /><i /><span>abdulrahman.js</span></div>
-              <code>
-                <div><em>const</em> abdulrahman = {'{'}</div>
-                <div>  role: <b>'Front-end & WordPress Developer'</b>,</div>
-                <div>  also: <b>'Accountant'</b>,</div>
-                <div>  city: <b>'El-Mahalla El-Kubra'</b>,</div>
-                <div>  stack: [<b>'React'</b>, <b>'PHP'</b>, <b>'MySQL'</b>],</div>
-                <div>  lovesCleanCode: <em>true</em>,</div>
-                <div>  hire: () =&gt; <b>'let’s talk'</b></div>
-                <div>{'};'}</div>
-              </code>
-            </div>
-          </div>
+          <CodeWindow />
         </div>
         <div className="stats">
           {a.stats.map((label, i) => (
@@ -90,14 +77,14 @@ export function About({ t }) {
 
 function SkillList({ title, items }) {
   return (
-    <div data-reveal>
+    <div className="deal wide" {...tilt}>
       <div className="panel">
         <h3>{title}</h3>
         {items.map((s) => (
           <div className="skill" key={s.name} dir="ltr">
             <span>{s.name}</span>
             <div className="meter" role="img" aria-label={`${s.level} / 5`}>
-              {[1, 2, 3, 4, 5].map((n) => <i key={n}>{n <= s.level && <b />}</i>)}
+              {[1, 2, 3, 4, 5].map((n) => <i key={n} style={{ '--n': n - 1 }}>{n <= s.level && <b />}</i>)}
             </div>
           </div>
         ))}
@@ -111,11 +98,34 @@ export function Skills({ t }) {
   useReveal(root);
   useGSAP(() => {
     if (reducedMotion) return;
-    // الخانات بتبدأ فاضية، وبتتملي صف ورا صف لما الكارت يدخل الشاشة
-    gsap.utils.toArray('.panel').forEach((panel) => {
-      const tl = gsap.timeline({ delay: 0.3, scrollTrigger: { trigger: panel, start: 'top 70%' } });
-      panel.querySelectorAll('.meter').forEach((m, row) => {
-        tl.fromTo(m.querySelectorAll('b'), { scaleX: 0 }, { scaleX: 1, duration: 0.25, ease: 'power1.inOut', stagger: 0.18 }, row * 0.15);
+    // الكارتين بيتفتحوا زي كتاب، وبعدها الصفوف بتدخل والخانات بتتشحن واحدة ورا التانية
+    const now = { immediateRender: true };
+    const fill = (tl, page, at) => page.querySelectorAll('.skill').forEach((row, n) => {
+      const t = at + n * 0.09;
+      tl.fromTo(row, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out', ...now }, t);
+      row.querySelectorAll('.meter i').forEach((cell, c) => {
+        tl.fromTo(cell, { scaleY: 0 }, { scaleY: 1, duration: 0.45, ease: 'back.out(3)', ...now }, t + 0.1 + c * 0.05);
+        if (cell.firstElementChild) tl.fromTo(cell.firstElementChild, { scaleX: 0 }, { scaleX: 1, duration: 0.22, ease: 'power1.inOut', ...now }, t + 0.45 + c * 0.13);
+      });
+    });
+    const mm = gsap.matchMedia(root);
+    mm.add('(min-width: 901px)', () => {
+      const box = root.current.querySelector('.two');
+      const rtl = getComputedStyle(box).direction === 'rtl';
+      const tl = gsap.timeline({ scrollTrigger: { trigger: box, start: 'top 70%' } });
+      box.querySelectorAll('.deal').forEach((page, i) => {
+        const left = (i === 0) !== rtl;
+        tl.fromTo(page, { opacity: 0, rotateY: left ? 95 : -95, transformPerspective: 1600, transformOrigin: left ? '100% 50%' : '0% 50%' },
+          { opacity: 1, rotateY: 0, duration: 1.1, ease: 'back.out(1.2)', clearProps: 'transform', ...now }, 0.05);
+        fill(tl, page, 0.5);
+      });
+    });
+    mm.add('(max-width: 900px)', () => {
+      root.current.querySelectorAll('.two .deal').forEach((page) => {
+        const tl = gsap.timeline({ scrollTrigger: { trigger: page, start: 'top 82%' } });
+        tl.fromTo(page, { opacity: 0, rotateX: -70, transformPerspective: 1000, transformOrigin: '50% 0%' },
+          { opacity: 1, rotateX: 0, duration: 0.8, ease: 'back.out(1.3)', clearProps: 'transform', ...now }, 0);
+        fill(tl, page, 0.3);
       });
     });
     gsap.from('.tool', { scale: 0, rotate: () => gsap.utils.random(-40, 40), stagger: 0.08, ease: 'back.out(2)', scrollTrigger: { trigger: '.tools', start: 'top 90%' } });
@@ -138,25 +148,48 @@ export function Skills({ t }) {
 export function Services({ t }) {
   const root = useRef(null);
   useReveal(root);
-  // الضوء بيمشي ورا الماوس والظل بيتحرك في الاتجاه العكسي
-  const spot = (e) => {
-    const el = e.currentTarget;
-    const r = el.getBoundingClientRect();
-    const x = e.clientX - r.left;
-    const y = e.clientY - r.top;
-    el.style.setProperty('--mx', `${x}px`);
-    el.style.setProperty('--my', `${y}px`);
-    el.style.setProperty('--sx', `${(0.5 - x / r.width) * 44}px`);
-    el.style.setProperty('--sy', `${(0.5 - y / r.height) * 44}px`);
-  };
+
+  // الكروت بتبدأ رصّة في النص وبتتوزّع على أماكنها، والأيقونة بتترسم لما الكارت يوصل
+  useGSAP(() => {
+    if (reducedMotion) return;
+    const mm = gsap.matchMedia(root);
+    const draw = (tl, el, at) => el.querySelectorAll('.line-icon path').forEach((path, n) =>
+      tl.fromTo(path, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.8, ease: 'power2.inOut', immediateRender: true }, at + n * 0.12));
+    mm.add('(min-width: 701px)', () => {
+      const cards = gsap.utils.toArray('.deal');
+      const box = root.current.querySelector('.three');
+      const mid = (cards.length - 1) / 2;
+      const tl = gsap.timeline({ scrollTrigger: { trigger: box, start: 'top 70%', invalidateOnRefresh: true } });
+      cards.forEach((el, i) => {
+        const at = 0.35 + i * 0.12;
+        tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: true }, i * 0.04);
+        tl.fromTo(el, {
+          x: () => box.offsetLeft + box.offsetWidth / 2 - el.offsetLeft - el.offsetWidth / 2,
+          y: () => box.offsetTop + box.offsetHeight / 2 - el.offsetTop - el.offsetHeight / 2,
+          rotate: (i - mid) * 5, scale: 0.82, zIndex: cards.length - i,
+        }, { x: 0, y: 0, rotate: 0, scale: 1, duration: 1, ease: 'back.out(1.15)', immediateRender: true }, at);
+        draw(tl, el, at + 0.45);
+      });
+    });
+    // على الموبايل الكروت تحت بعض، فكل كارت بيترمي في مكانه لوحده
+    mm.add('(max-width: 700px)', () => {
+      gsap.utils.toArray('.deal').forEach((el, i) => {
+        const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 88%' } })
+          .fromTo(el.firstElementChild, { y: 90, rotate: i % 2 ? 7 : -7, scale: 0.86, opacity: 0 },
+            { y: 0, rotate: 0, scale: 1, opacity: 1, duration: 0.8, ease: 'back.out(1.3)', clearProps: 'transform,opacity' });
+        draw(tl, el, 0.35);
+      });
+    });
+  }, { scope: root });
+
   return (
     <section className="section" id="services" ref={root}>
       <div className="wrap">
         <Heading kicker={t.services.kicker} title={t.services.title} ghost="SERVICES" />
         <div className="three">
-          {t.services.items.map(([icon, title, body], i) => (
-            <div key={title} data-reveal={i * 0.12}>
-              <article className="service" onPointerMove={spot}>
+          {t.services.items.map(([icon, title, body]) => (
+            <div className="deal" key={title} {...tilt}>
+              <article className="service">
                 <Icon name={icon} />
                 <h3>{title}</h3>
                 <p>{body}</p>
@@ -200,9 +233,7 @@ export function Contact({ t }) {
               </div>
             </div>
           </div>
-          <div data-reveal="0.15">
-            <OrderForm c={c} />
-          </div>
+          <OrderForm c={c} />
         </div>
         <GiantName />
         <footer>© {new Date().getFullYear()} Abdulrahman Barakat — {t.footer}</footer>
